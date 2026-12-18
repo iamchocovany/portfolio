@@ -20,7 +20,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scrollbar-color:var(--ink) var(--paper)}
   body{font-family:var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
-  ::selection{background:var(--ink);color:var(--paper)}
+  ::selection{background:#c6ff00;color:#111} /* 드래그 선택: 형광 네온 */
   a{color:inherit}
   ul{list-style:none}
   main:focus{outline:none}
@@ -521,7 +521,7 @@
   addEventListener('afterprint', () => document.querySelectorAll('details').forEach(d => { d.open = d.dataset.was === 'true'; }));
 
   // 사이드 점: 그룹별 첫 섹션으로 이동 (라벨은 hover/focus 때만)
-  const groups = [['intro','Intro · 목차'],['w','UI/UX'],['p','Projects 2026–2018'],['end','Closing']];
+  const groups = [['intro','Intro'],['w','UI/UX'],['p','Projects'],['end','Closing']];
   $('#dots').innerHTML = groups.map(([g,l]) => {
     const first = secs.find(s => s.dataset.g === g);
     return `<a href="#${first.id}" data-g="${g}" aria-label="${l}"><span>${l}</span></a>`;
