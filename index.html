@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
-    --ink:#111; --paper:#fff; --line:#d9d9d9;
+    --ink:#111; --paper:#fff; --navy:#0F1B3D; --navy-m:#BCBFC9; --line:#d9d9d9;
     --hl:#ffe98a;                         /* 본문 형광펜 전용 */
     --em-bg:var(--ink);--em-fg:var(--paper); /* 흑백 강조(반전) */
     --mk-bg:var(--hl);
@@ -42,6 +42,9 @@
   #bar .count{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
   #prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--ink);transition:background .35s}
   body[data-theme="dark"] #bar{background:var(--ink);color:var(--paper);border-color:#555}
+  .slide.dark.ui{background:var(--navy);--m:var(--navy-m)}   /* UI/UX 섹션 전용 색 */
+  body[data-ui="1"] #bar{background:var(--navy);border-color:rgba(255,255,255,.35)}
+  body[data-ui="1"] #dots a{box-shadow:0 0 0 2px var(--navy)}
   body[data-theme="dark"] #bar .where i,body[data-theme="dark"] #prog{background:var(--paper)}
 
   #dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:6px}
@@ -366,7 +369,7 @@
 </section>
 
 <!-- ═════════ PROJECTS: 연도별 (흰/검정 교차) ═════════ -->
-<section class="slide dark divider" id="d-ui" aria-label="구분 UI/UX" data-g="w" data-ch="UI/UX" data-sec="구분">
+<section class="slide dark ui divider" id="d-ui" aria-label="구분 UI/UX" data-g="w" data-ch="UI/UX" data-sec="구분">
   <div class="tag"><b><em>Section</em> 01</b><span>화면 설계</span></div>
   <div class="body dv">
     <a class="dv-arrow rv" href="#w-switch" aria-label="UI/UX 시작으로 이동"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M0 100H200M96 0C96 52 132 100 200 100 132 100 96 148 96 200"/></svg></a>
@@ -374,7 +377,7 @@
     <p class="dv-s rv" style="--d:.16s">화면과 사용 흐름을 설계한 작업 2건을 먼저 보여 드립니다.</p>
   </div>
 </section>
-<section class="slide work" id="w-switch" aria-label="UI/UX 1 스위치" data-g="w" data-ch="UI/UX" data-sec="스위치">
+<section class="slide dark ui work" id="w-switch" aria-label="UI/UX 1 스위치" data-g="w" data-ch="UI/UX" data-sec="스위치">
   <div class="tag"><b><em>UI/UX</em> 01</b><span>2023 – 2025</span></div>
   <div class="body wk wk-a">
     <div class="wk-t">
@@ -386,7 +389,7 @@
   </div>
 </section>
 
-<section class="slide dark work" id="w-museum" aria-label="UI/UX 2 넥슨컴퓨터박물관" data-g="w" data-ch="UI/UX" data-sec="넥슨컴퓨터박물관">
+<section class="slide dark ui work" id="w-museum" aria-label="UI/UX 2 넥슨컴퓨터박물관" data-g="w" data-ch="UI/UX" data-sec="넥슨컴퓨터박물관">
   <div class="tag"><b><em>UI/UX</em> 02</b><span>2021 – 2023</span></div>
   <div class="body wk wk-b">
     <figure class="wk-fig rv" style="--d:.12s"><img src="assets/work-museum.webp" width="1600" height="1200" alt="리뉴얼 당시 넥슨컴퓨터박물관 홈페이지 첫 화면. 어두운 배경에 영문 헤드라인과 박물관 외관 이미지가 보인다." loading="lazy"><figcaption class="cap">2021 리뉴얼 당시 화면</figcaption></figure>
@@ -537,6 +540,7 @@
       last = cur;
       document.body.dataset.theme = cur.classList.contains('dark') ? 'dark' : 'light';
       document.body.dataset.dots = cur.dataset.dots || document.body.dataset.theme;
+      document.body.dataset.ui = cur.classList.contains('ui') ? '1' : '0';
       $('#barCh').textContent = cur.dataset.ch;
       $('#barSec').textContent = cur.dataset.sec;
       const mem = secs.filter(x => x.dataset.g === cur.dataset.g);
